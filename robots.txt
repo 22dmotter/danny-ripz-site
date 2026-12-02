@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://22dmotter.github.io/danny-ripz-site/sitemap.xml

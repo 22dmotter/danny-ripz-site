@@ -1,0 +1,106 @@
+/* Danny Ripz — site behaviour (no framework). */
+(function () {
+  "use strict";
+  var CHANNEL = "https://www.youtube.com/@dannyripzreal";
+
+  /* mobile menu */
+  var btn = document.querySelector(".menu-btn"), links = document.querySelector(".nav-links");
+  if (btn && links) {
+    btn.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* year */
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- videos (from assets/videos.js) ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+  function card(v, kind) {
+    var isShort = kind === "shorts";
+    var url = isShort ? "https://www.youtube.com/shorts/" + v.id : "https://www.youtube.com/watch?v=" + v.id;
+    var tag = kind === "shorts" ? '<span class="tag short">Short</span>' : kind === "streams" ? '<span class="tag live">Live replay</span>' : '<span class="tag">Video</span>';
+    return '<article class="vcard' + (isShort ? " short" : "") + '">' +
+      '<div class="yt" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '">' + tag +
+      '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
+      '<button type="button" aria-label="Play: ' + esc(v.title) + '"><span class="play"></span></button></div>' +
+      '<div class="vmeta"><h3>' + esc(v.title) + '</h3><div class="row"><time datetime="' + esc(v.published) + '">' + fmtDate(v.published) + '</time>' +
+      '<a href="' + url + '" target="_blank" rel="noopener" aria-label="Watch on YouTube"><span class="lbl">YouTube </span>↗</a></div></div></article>';
+  }
+  var data = window.DR_VIDEOS || {};
+  document.querySelectorAll("[data-feed]").forEach(function (box) {
+    var kinds = box.getAttribute("data-feed").split(",");
+    var limit = parseInt(box.getAttribute("data-limit") || "99", 10);
+    var items = [];
+    kinds.forEach(function (k) { (data[k] || []).forEach(function (v) { items.push({ v: v, k: k }); }); });
+    items.sort(function (a, b) { return new Date(b.v.published) - new Date(a.v.published); });
+    items = items.slice(0, limit);
+    if (!items.length) {
+      box.innerHTML = '<p class="muted">No videos loaded yet. <a href="' + CHANNEL + '" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>';
+      return;
+    }
+    box.innerHTML = items.map(function (it) { return card(it.v, it.k); }).join("");
+  });
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var k = el.getAttribute("data-count"); el.textContent = (data[k] || []).length;
+  });
+  document.querySelectorAll("[data-updated]").forEach(function (el) {
+    if (data.updated) el.textContent = data.updated;
+  });
+
+  /* lite click-to-embed: iframe only loads when clicked */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".yt[data-id] button");
+    if (!b) return;
+    var box = b.parentNode;
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(box.dataset.id) + "?autoplay=1&rel=0";
+    f.title = box.dataset.title || "YouTube video";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    box.innerHTML = "";
+    box.appendChild(f);
+  });
+
+  /* ---------- ads (settings in assets/ads-config.js) ---------- */
+  var A = window.DR_ADS || { enabled: false, showPlaceholders: true, slots: {} };
+  var live = !!(A.enabled && /^ca-pub-\d{10,}$/.test(A.publisherId || ""));
+  var labels = { header: "Header banner · 728×90", sidebar: "Sidebar · 300×600", inContent: "In-content · responsive", mobileAnchor: "Mobile anchor · 320×50" };
+
+  if (A.mobileAnchor && (live || A.showPlaceholders)) {
+    var anc = document.createElement("div");
+    anc.className = "ad ad-anchor"; anc.setAttribute("data-ad", "mobileAnchor");
+    document.body.appendChild(anc);
+  }
+  var spots = document.querySelectorAll("[data-ad]");
+  if (live) {
+    var s = document.createElement("script");
+    s.async = true; s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(A.publisherId);
+    document.head.appendChild(s);
+  }
+  spots.forEach(function (el) {
+    var key = el.getAttribute("data-ad"), slot = (A.slots || {})[key];
+    if (live && slot) {
+      var shape = key === "mobileAnchor" ? ' style="display:inline-block;width:320px;height:50px"' : ' style="display:block" data-ad-format="auto" data-full-width-responsive="true"';
+      el.innerHTML = '<ins class="adsbygoogle"' + shape + ' data-ad-client="' + esc(A.publisherId) + '" data-ad-slot="' + esc(slot) + '"></ins>';
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (err) {}
+    } else if (A.showPlaceholders) {
+      el.innerHTML = '<div class="ad-ph" aria-hidden="true">Ad space<small>' + (labels[key] || key) + '</small></div>';
+    } else {
+      el.hidden = true;
+    }
+    if (key === "mobileAnchor" && !el.hidden) {
+      var x = document.createElement("button");
+      x.className = "ad-x"; x.type = "button"; x.setAttribute("aria-label", "Close ad"); x.textContent = "×";
+      x.onclick = function () { el.remove(); };
+      el.appendChild(x);
+    }
+  });
+})();

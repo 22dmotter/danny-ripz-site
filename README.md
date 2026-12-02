@@ -1,0 +1,96 @@
+# Danny Ripz — website
+
+A small, static fan/creator hub for the **Danny Ripz** Pokémon TCG YouTube channel
+([@dannyripzreal](https://www.youtube.com/@dannyripzreal)). Plain HTML, CSS and JavaScript:
+no framework and no build step, so it runs on GitHub Pages, Netlify, Cloudflare Pages or any static host.
+
+## What's included
+
+| File | What it is |
+|---|---|
+| `index.html` | Home: hero, channel stats, latest Shorts, latest videos and live replays, subscribe banner |
+| `videos.html` | All recent Shorts, videos and live replays, with click-to-play embeds |
+| `collection.html` | Card moments from recent Shorts, plus 8 **placeholder** "Top pulls" slots for you to fill |
+| `about.html` | Channel bio (from the YouTube About text), facts, alt spelling "Danny Ripps" |
+| `contact.html` | YouTube link and how to reach the business email (via YouTube's About page) |
+| `blog.html` | Simple News page with one starter post |
+| `merch.html` | Merch "coming soon" page |
+| `privacy.html`, `terms.html` | Privacy policy (written with AdSense in mind) and terms |
+| `404.html` | Not-found page |
+| `assets/style.css` | All styles |
+| `assets/site.js` | Menu, video rendering, click-to-play embeds, ad slots |
+| `assets/videos.js` | Video list (generated, see below) |
+| `assets/ads-config.js` | Ad settings (all **off**) |
+| `assets/logo.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og-image.png` | Original logo, icons and social share image |
+| `assets/avatar.jpg` | The channel's public YouTube profile photo |
+| `robots.txt`, `sitemap.xml`, `ads.txt`, `.nojekyll` | Hosting / SEO files |
+| `tools/update-videos.py` | Refreshes `assets/videos.js` from YouTube |
+
+All artwork is original (CSS/SVG). The site uses **no** official Pokémon, Nintendo or The Pokémon Company
+logos, character art or card images. Video thumbnails come from YouTube for Danny's own uploads.
+The footer carries an "unaffiliated fan channel" notice.
+
+## Live site
+
+The site is published on GitHub Pages at
+[https://22dmotter.github.io/danny-ripz-site/](https://22dmotter.github.io/danny-ripz-site/).
+Canonical links, social share tags, `sitemap.xml` and `robots.txt` already use
+`https://22dmotter.github.io/danny-ripz-site` (no trailing slash in that base URL).
+
+If you later add a custom domain, find-and-replace
+`https://22dmotter.github.io/danny-ripz-site` with the new address the same way
+(for example `https://dannyripz.com`), so
+`https://22dmotter.github.io/danny-ripz-site/` becomes `https://dannyripz.com/`
+and `https://22dmotter.github.io/danny-ripz-site/videos.html` becomes `https://dannyripz.com/videos.html`.
+
+## Updating the videos
+
+Video titles, IDs and dates live in `assets/videos.js`. To refresh them from YouTube:
+
+```bash
+python3 tools/update-videos.py
+```
+
+The script reads the channel's public RSS feeds (Shorts, long-form videos and live replays, 15 most
+recent of each) and rewrites `assets/videos.js`. Then upload or commit again. Home, Videos and News pick up the change
+automatically. Channel ID: `UCGFN8rgOpMAME-dVU-cleNw`.
+
+The subscriber, view and video counts on Home and About are typed in by hand (they were taken from
+YouTube on Dec 1, 2026). Search the HTML for `17K` / `39,652,418` / `322` to update them.
+
+## Filling the collection showcase
+
+In `collection.html`, each placeholder slot has a comment above it. Put your own card photo in
+`assets/pulls/` (create the folder), replace the slot's `.frame` contents with
+`<img src="assets/pulls/your-photo.jpg" alt="Card name">`, then edit the title and note and remove
+the "Placeholder" badge. Use photos you took yourself, not official card scans.
+
+## Hosting
+
+The site is already live on **GitHub Pages** from this repo's `main` branch, published from the repository root (`/`).
+Page-to-page links are relative, so they work at the project Pages URL
+`https://22dmotter.github.io/danny-ripz-site/` and would also work on a custom domain.
+
+If you later want a different host such as **Netlify**, drag this folder onto app.netlify.com → "Add new site" → "Deploy manually", or connect the
+GitHub repo with no build command and publish directory `.`. Netlify serves `404.html` automatically.
+
+After you attach a custom domain (on GitHub Pages or elsewhere), replace
+`https://22dmotter.github.io/danny-ripz-site` with that domain as described under "Live site".
+
+## Adding ads later (Google AdSense)
+
+Ad spots are already in the layout: a **header banner** on every page, a **sidebar** on About, Videos and
+News (desktop), **in-content** slots on Home, Videos, About, Collection and News, and an optional
+**mobile anchor** bar. While ads are off, they show as dashed "Ad space" boxes.
+
+1. Publish the site on your domain and apply at <https://adsense.google.com>. The privacy policy is at `/privacy.html`.
+2. After approval, open `assets/ads-config.js`:
+   - set `publisherId` to your own ID (`ca-pub-` followed by your digits, as shown in AdSense),
+   - create a display ad unit for each spot in AdSense and paste its slot number into `slots`,
+   - set `enabled: true` (and `mobileAnchor: true` if you want the sticky phone bar).
+3. Replace the comment in `ads.txt` with the exact line AdSense gives you
+   (it looks like `google.com, pub-…, DIRECT, f08c47fec0942fa0`).
+4. To hide the dashed boxes without turning ads on, set `showPlaceholders: false`.
+
+No AdSense code loads until `enabled` is `true` and a valid publisher ID is set. If you serve visitors in the EEA/UK,
+turn on Google's consent message (Privacy & messaging) in AdSense.
