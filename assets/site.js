@@ -62,7 +62,7 @@
     var tag = kind === "shorts" ? '<span class="tag short">Short</span>' : kind === "streams" ? '<span class="tag live">Live replay</span>' : '<span class="tag">Video</span>';
     return '<article class="vcard' + (isShort ? " short" : "") + '">' +
       '<div class="yt" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '">' + tag +
-      '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
+      '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy" width="480" height="360">' +
       '<button type="button" aria-label="Play: ' + esc(v.title) + '"><span class="play"></span></button></div>' +
       '<div class="vmeta"><h3>' + esc(v.title) + '</h3><div class="row"><time datetime="' + esc(v.published) + '">' + fmtDate(v.published) + '</time>' +
       '<a href="' + url + '" target="_blank" rel="noopener" aria-label="Watch on YouTube"><span class="lbl">YouTube </span>↗</a></div></div></article>';

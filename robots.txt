@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+# Demo cart, checkout and confirmation are noindex.
+User-agent: *
+Disallow: /shop-cart.html
+Disallow: /shop-checkout.html
+Disallow: /shop-confirmation.html
+
 Sitemap: https://22dmotter.github.io/danny-ripz-site/sitemap.xml

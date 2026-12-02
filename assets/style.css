@@ -263,7 +263,7 @@ p{margin:0 0 1em}
 /* ---------- footer ---------- */
 .site-footer{margin-top:60px;border-top:1px solid var(--line);background:#07080d;padding:40px 0 30px;font-size:.92rem}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
-.foot h4{font:800 .78rem/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.foot h4,.foot .foot-heading{font:800 .78rem/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .foot a{color:var(--muted)}
 .foot a:hover{color:var(--text)}
