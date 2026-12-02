@@ -11,6 +11,9 @@ no framework and no build step, so it runs on GitHub Pages, Netlify, Cloudflare 
 | `index.html` | Home: hero, channel stats, latest Shorts, latest videos and live replays, subscribe banner |
 | `videos.html` | All recent Shorts, videos and live replays, with click-to-play embeds |
 | `collection.html` | Card moments from recent Shorts, plus 8 **placeholder** "Top pulls" slots for you to fill |
+| `guides.html` | Grading Guides hub with a card for each guide |
+| `guide-psa-grading.html`, `guide-cgc-grading.html`, `guide-tag-grading.html`, `guide-beckett-grading.html` | One step-by-step grading guide per company: prep, how to submit, service levels with prices and turnaround, what you get back, FAQ |
+| `guide-which-grading-company.html` | Side-by-side comparison of the four companies and how to choose |
 | `about.html` | Channel bio (from the YouTube About text), facts, alt spelling "Danny Ripps" |
 | `contact.html` | YouTube link and how to reach the business email (via YouTube's About page) |
 | `blog.html` | Simple News page with one starter post |
@@ -57,6 +60,14 @@ automatically. Channel ID: `UCGFN8rgOpMAME-dVU-cleNw`.
 
 The subscriber, view and video counts on Home and About are typed in by hand (they were taken from
 YouTube on Dec 1, 2026). Search the HTML for `17K` / `39,652,418` / `322` to update them.
+
+## Keeping the grading guides current
+
+Each guide has a "Prices and turnaround checked Dec 1, 2026" note that links to the company's official page.
+Grading fees, tiers and wait times change often, so re-check those pages and update the price tables
+(and the date) every month or two. Official pages used: psacard.com/services/tcgcardgrading,
+cgccards.com/services, taggrading.com/pages/pricing and beckett.com/grading. SGC is not covered because its
+official pricing page could not be verified when the guides were written.
 
 ## Filling the collection showcase
 
