@@ -138,3 +138,53 @@
     }
   });
 })();
+
+  /* ---------- subscriber goal (home) ---------- */
+  (function () {
+    var box = document.getElementById("subgoal");
+    if (!box) return;
+    var cfg = window.DR_SUBGOAL || {};
+    var current = Number(cfg.current);
+    var goal = Number(cfg.goal);
+    if (!isFinite(current) || !isFinite(goal) || goal <= 0) return;
+    if (current < 0) current = 0;
+    var remaining = Math.max(0, Math.round(goal - current));
+    var pct = Math.max(0, Math.min(100, Math.round((current / goal) * 100)));
+    var asOf = cfg.asOf || "";
+    function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+    var curEl = box.querySelector("[data-sub-current]");
+    var goalEl = box.querySelector("[data-sub-goal]");
+    var pctEl = box.querySelector("[data-sub-pct]");
+    var leftEl = box.querySelector("[data-sub-left]");
+    var asEl = box.querySelector("[data-sub-asof]");
+    var bar = box.querySelector(".subgoal-bar");
+    var fill = box.querySelector(".subgoal-fill");
+    if (goalEl) goalEl.textContent = fmt(goal);
+    if (asEl && asOf) asEl.textContent = asOf;
+    if (pctEl) pctEl.textContent = String(pct);
+    if (leftEl) leftEl.textContent = remaining === 0 ? "Goal reached" : fmt(remaining) + " to go";
+    if (bar) {
+      bar.setAttribute("aria-valuenow", String(Math.min(current, goal)));
+      bar.setAttribute("aria-valuemax", String(goal));
+      bar.setAttribute("aria-valuetext", fmt(current) + " of " + fmt(goal) + " subscribers (" + pct + "%)");
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !fill) {
+      if (curEl) curEl.textContent = fmt(current);
+      if (fill) fill.style.width = pct + "%";
+      return;
+    }
+    fill.style.width = "0%";
+    if (curEl) curEl.textContent = "0";
+    var start = null, dur = 900;
+    function tick(ts) {
+      if (start == null) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      if (curEl) curEl.textContent = fmt(current * e);
+      fill.style.width = (pct * e) + "%";
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+

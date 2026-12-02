@@ -61,6 +61,20 @@ automatically. Channel ID: `UCGFN8rgOpMAME-dVU-cleNw`.
 The subscriber, view and video counts on Home and About are typed in by hand (they were taken from
 YouTube on Dec 1, 2026). Search the HTML for `17K` / `39,652,418` / `322` to update them.
 
+
+The homepage “Road to 50K” bar is driven by one config object in `assets/subgoal.js`:
+
+```js
+window.DR_SUBGOAL = { current: 17000, goal: 50000, asOf: "Dec 1, 2026" };
+```
+
+Change `current`, `goal`, and `asOf` there. The percentage, remaining count, and bar width are
+computed automatically. YouTube showed **17K** subscribers on Dec 1, 2026 — that is YouTube’s
+rounded public figure, not a precise live count, and the site does not fetch a live total.
+To keep the no-JavaScript fallback in sync, also update the visible numbers in the `#subgoal`
+block in `index.html` (17,000, 50,000, 34%, 33,000 to go, and the as-of date).
+
+
 ## Keeping the grading guides current
 
 Each guide has a "Prices and turnaround checked Dec 1, 2026" note that links to the company's official page.

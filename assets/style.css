@@ -435,3 +435,24 @@ p{margin:0 0 1em}
 }
 .soon-list li{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
 .soon-list small{grid-column:1/-1}
+
+
+/* ---------- subscriber goal (home hero) ---------- */
+.subgoal{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;position:relative;overflow:hidden;max-width:560px}
+.subgoal::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--yellow) 55%,var(--blue))}
+.subgoal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.subgoal-head .kicker{margin:0}
+.subgoal-amt{font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:.01em;line-height:1.15;margin:0 0 10px;color:var(--text)}
+.subgoal-amt [data-sub-current]{color:var(--yellow)}
+.subgoal-amt .of{font-family:var(--font);font-weight:600;font-size:.9rem;color:var(--muted);letter-spacing:0;margin-left:4px}
+.subgoal-bar{height:12px;background:#0d1018;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.subgoal-fill{display:block;height:100%;width:34%;border-radius:999px;background:linear-gradient(90deg,var(--red) 0%,var(--red2) 28%,var(--yellow) 70%,var(--cyan));box-shadow:0 0 14px rgba(255,210,63,.35)}
+.subgoal-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:10px 0 0;font-size:.84rem;color:var(--dim)}
+.subgoal-meta strong{color:var(--text);font-weight:800}
+@media (max-width:560px){
+  .subgoal{padding:14px 14px 12px;max-width:none}
+  .subgoal-meta{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .subgoal-fill{transition:none}
+}
