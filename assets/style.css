@@ -1,3 +1,17 @@
+/* Self-hosted Inter + Archivo Black (SIL OFL). See assets/fonts/LICENSE.txt. */
+@font-face{font-family:"Archivo Black";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/archivo-black-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo Black";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/archivo-black-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 800;font-display:swap;
+  src:url("fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 800;font-display:swap;
+  src:url("fonts/inter-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* Danny Ripz — site styles. Original design; no official Pokémon/Nintendo marks. */
 :root{
   --bg:#0a0c13; --bg2:#10131d; --card:#151926; --card2:#1b2030; --line:#262c3f;
@@ -462,3 +476,29 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){
   .subgoal-fill{transition:none}
 }
+
+/* Utility replacements for former inline styles (keeps CSP free of style attributes). */
+.pt-0{padding-top:0}
+.pt-8{padding-top:8px}
+.pt-10{padding-top:10px}
+.mt-0{margin:0}
+.mt-tight{margin:.2em 0 0}
+.mt-18{margin-top:18px}
+.mt-22{margin-top:22px}
+.mt-30{margin-top:30px}
+.fs-sm{font-size:.85rem}
+.fs-post{font-size:1.4rem;margin-top:30px}
+.nf-title{font-size:clamp(1.6rem,4vw,2.4rem)}
+.jc-center{justify-content:center}
+.bg-accent-blue{background:var(--blue)}
+.subgoal-fill-static{width:34%}
+.tile-c-red{--c:var(--red2)}
+.tile-c-yellow{--c:var(--yellow)}
+.tile-c-blue{--c:var(--blue)}
+.tile-c-cyan{--c:var(--cyan)}
+.accent-psa{--c:#ff4757}
+.accent-cgc{--c:#2f7bff}
+.accent-tag{--c:#3fd0ff}
+.accent-bgs{--c:#ffd23f}
+.accent-cmp{--c:#ff8a00}
+

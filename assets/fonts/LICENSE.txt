@@ -1,0 +1,4 @@
+Inter (rsms.me/inter) and Archivo Black (Omnibus-Type) are licensed under the
+SIL Open Font License, Version 1.1. These WOFF2 files were obtained from
+Google Fonts for self-hosting on this site so pages do not load fonts from
+third-party servers.

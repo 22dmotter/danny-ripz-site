@@ -51,32 +51,35 @@
 
   /* ---------- videos (from assets/videos.js) ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function ytId(id) { return /^[A-Za-z0-9_-]{11}$/.test(String(id || "")) ? String(id) : ""; }
   function fmtDate(iso) {
     var d = new Date(iso);
     if (isNaN(d)) return "";
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
   function card(v, kind) {
+    var id = ytId(v && v.id);
+    if (!id) return "";
     var isShort = kind === "shorts";
-    var url = isShort ? "https://www.youtube.com/shorts/" + v.id : "https://www.youtube.com/watch?v=" + v.id;
+    var url = isShort ? "https://www.youtube.com/shorts/" + id : "https://www.youtube.com/watch?v=" + id;
     var tag = kind === "shorts" ? '<span class="tag short">Short</span>' : kind === "streams" ? '<span class="tag live">Live replay</span>' : '<span class="tag">Video</span>';
     return '<article class="vcard' + (isShort ? " short" : "") + '">' +
-      '<div class="yt" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '">' + tag +
-      '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy" width="480" height="360">' +
+      '<div class="yt" data-id="' + esc(id) + '" data-title="' + esc(v.title) + '">' + tag +
+      '<img src="https://i.ytimg.com/vi/' + esc(id) + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy" width="480" height="360">' +
       '<button type="button" aria-label="Play: ' + esc(v.title) + '"><span class="play"></span></button></div>' +
       '<div class="vmeta"><h3>' + esc(v.title) + '</h3><div class="row"><time datetime="' + esc(v.published) + '">' + fmtDate(v.published) + '</time>' +
-      '<a href="' + url + '" target="_blank" rel="noopener" aria-label="Watch on YouTube"><span class="lbl">YouTube </span>↗</a></div></div></article>';
+      '<a href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube"><span class="lbl">YouTube </span>↗</a></div></div></article>';
   }
   var data = window.DR_VIDEOS || {};
   document.querySelectorAll("[data-feed]").forEach(function (box) {
     var kinds = box.getAttribute("data-feed").split(",");
     var limit = parseInt(box.getAttribute("data-limit") || "99", 10);
     var items = [];
-    kinds.forEach(function (k) { (data[k] || []).forEach(function (v) { items.push({ v: v, k: k }); }); });
+    kinds.forEach(function (k) { (data[k] || []).forEach(function (v) { if (ytId(v && v.id)) items.push({ v: v, k: k }); }); });
     items.sort(function (a, b) { return new Date(b.v.published) - new Date(a.v.published); });
     items = items.slice(0, limit);
     if (!items.length) {
-      box.innerHTML = '<p class="muted">No videos loaded yet. <a href="' + CHANNEL + '" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>';
+      box.innerHTML = '<p class="muted">No videos loaded yet. <a href="' + CHANNEL + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>';
       return;
     }
     box.innerHTML = items.map(function (it) { return card(it.v, it.k); }).join("");
@@ -93,8 +96,10 @@
     var b = e.target.closest(".yt[data-id] button");
     if (!b) return;
     var box = b.parentNode;
+    var id = ytId(box.dataset.id);
+    if (!id) return;
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(box.dataset.id) + "?autoplay=1&rel=0";
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
     f.title = box.dataset.title || "YouTube video";
     f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     f.allowFullscreen = true;
@@ -126,14 +131,14 @@
       el.innerHTML = '<ins class="adsbygoogle"' + shape + ' data-ad-client="' + esc(A.publisherId) + '" data-ad-slot="' + esc(slot) + '"></ins>';
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (err) {}
     } else if (A.showPlaceholders) {
-      el.innerHTML = '<div class="ad-ph" aria-hidden="true">Ad space<small>' + (labels[key] || key) + '</small></div>';
+      el.innerHTML = '<div class="ad-ph" aria-hidden="true">Ad space<small>' + esc(labels[key] || key) + '</small></div>';
     } else {
       el.hidden = true;
     }
     if (key === "mobileAnchor" && !el.hidden) {
       var x = document.createElement("button");
       x.className = "ad-x"; x.type = "button"; x.setAttribute("aria-label", "Close ad"); x.textContent = "×";
-      x.onclick = function () { el.remove(); };
+      x.addEventListener("click", function () { el.remove(); });
       el.appendChild(x);
     }
   });

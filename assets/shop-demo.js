@@ -53,13 +53,62 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); t.hidden = true; }, 2600);
   }
 
+  function sanitizeCart(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [], seen = {};
+    raw.forEach(function (i) {
+      var id = Number(i && i.productId), qty = Number(i && i.qty);
+      if (!Number.isInteger(id) || !Number.isInteger(qty) || qty < 1) return;
+      var p = byId(id);
+      if (!p) return;
+      qty = Math.min(qty, p.stock, MAX_QTY);
+      if (qty < 1) return;
+      if (seen[id]) {
+        out[seen[id] - 1].qty = Math.min(out[seen[id] - 1].qty + qty, p.stock, MAX_QTY);
+      } else {
+        seen[id] = out.push({ productId: id, qty: qty });
+      }
+    });
+    return out;
+  }
   function readCart() {
     try {
-      var c = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-      return Array.isArray(c) ? c.filter(function (i) { return i && Number.isInteger(i.productId) && Number.isInteger(i.qty) && i.qty > 0; }) : [];
+      var c = sanitizeCart(JSON.parse(localStorage.getItem(CART_KEY) || "[]"));
+      return c;
     } catch (e) { return []; }
   }
-  function writeCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); updateCount(); }
+  function writeCart(c) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(sanitizeCart(c))); } catch (e) { /* private mode / quota */ }
+    updateCount();
+  }
+  function clearCheckoutData() {
+    try { sessionStorage.removeItem(ORDER_KEY); } catch (e) { /* ignore */ }
+  }
+  function validDemoOrder(d) {
+    if (!d || typeof d !== "object") return null;
+    if (typeof d.number !== "string" || !/^DR-\d{8}-[A-HJ-NP-Z2-9]{6}$/.test(d.number)) return null;
+    if (typeof d.firstName !== "string") return null;
+    var first = d.firstName.replace(/[\u0000-\u001F\u007F<>]/g, "").trim().slice(0, 40);
+    if (!first) return null;
+    if (!Array.isArray(d.items) || !d.items.length || d.items.length > CATALOG.length) return null;
+    var items = [];
+    var i, it, prod, qty, line, sub = 0;
+    for (i = 0; i < d.items.length; i++) {
+      it = d.items[i];
+      if (!it || typeof it.name !== "string") return null;
+      prod = CATALOG.filter(function (p) { return p.name === it.name; })[0];
+      if (!prod) return null;
+      qty = Number(it.qty);
+      if (!Number.isInteger(qty) || qty < 1 || qty > Math.min(prod.stock, MAX_QTY)) return null;
+      line = Number(it.lineCents);
+      if (!Number.isInteger(line) || line !== prod.priceCents * qty) return null;
+      items.push({ name: prod.name, qty: qty, lineCents: line });
+      sub += line;
+    }
+    if (!Number.isInteger(d.subtotalCents) || d.subtotalCents !== sub) return null;
+    if (!Number.isInteger(d.totalCents) || d.totalCents !== sub) return null;
+    return { number: d.number, firstName: first, items: items, subtotalCents: sub, totalCents: sub };
+  }
   function cartQty(id) { var it = readCart().filter(function (i) { return i.productId === id; })[0]; return it ? it.qty : 0; }
   function setQty(id, qty) {
     var c = readCart().filter(function (i) { return i.productId !== id; });
@@ -293,8 +342,13 @@
         totalCents: q.totalCents
       };
       // Only a first name + line items + total go to sessionStorage for the next page, then that key is removed.
+      // Only a first name + catalog-backed line items + total go to sessionStorage.
+      // Email, address and other checkout fields are never written to storage.
+      demo.firstName = String(demo.firstName || "").replace(/[\u0000-\u001F\u007F<>]/g, "").trim().slice(0, 40);
+      if (!validDemoOrder(demo)) { showErrors({}, "Your cart could not be checked out. Please review it and try again."); return; }
       try { sessionStorage.setItem(ORDER_KEY, JSON.stringify(demo)); } catch (ex) { /* private mode */ }
       writeCart([]);
+      form.reset();
       location.href = "shop-confirmation.html";
     });
     function showErrors(fields, msg) {
@@ -312,8 +366,8 @@
   function renderConfirmation() {
     var box = $("[data-order]");
     var demo = null;
-    try { demo = JSON.parse(sessionStorage.getItem(ORDER_KEY) || "null"); } catch (e) { demo = null; }
-    try { sessionStorage.removeItem(ORDER_KEY); } catch (e) { /* ignore */ }
+    try { demo = validDemoOrder(JSON.parse(sessionStorage.getItem(ORDER_KEY) || "null")); } catch (e) { demo = null; }
+    clearCheckoutData();
     clear(box);
     if (!demo || !demo.number) {
       box.appendChild(h("div", { class: "panel" }, [
