@@ -12,6 +12,40 @@
     });
   }
 
+
+  /* Guides dropdown (mobile tap + keyboard; desktop also uses CSS hover) */
+  document.querySelectorAll(".nav-dd").forEach(function (dd) {
+    var tbtn = dd.querySelector(".nav-dd-toggle");
+    if (!tbtn) return;
+    function setOpen(open) {
+      dd.classList.toggle("is-open", open);
+      tbtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    tbtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(!dd.classList.contains("is-open"));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dd.classList.contains("is-open")) {
+        setOpen(false);
+        tbtn.focus();
+      }
+    });
+  });
+  if (btn && links) {
+    var prev = btn.onclick;
+    btn.addEventListener("click", function () {
+      if (!links.classList.contains("open")) {
+        document.querySelectorAll(".nav-dd").forEach(function (dd) {
+          dd.classList.remove("is-open");
+          var t = dd.querySelector(".nav-dd-toggle");
+          if (t) t.setAttribute("aria-expanded", "false");
+        });
+      }
+    });
+  }
+
   /* year */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
