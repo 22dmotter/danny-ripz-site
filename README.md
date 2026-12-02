@@ -18,6 +18,7 @@ no framework and no build step, so it runs on GitHub Pages, Netlify, Cloudflare 
 | `contact.html` | YouTube link and how to reach the business email (via YouTube's About page) |
 | `blog.html` | Simple News page with one starter post |
 | `merch.html` | Merch "coming soon" page |
+| `shop.html` | Demo card shop (placeholder listings, sample prices). Cart and checkout are static: no payment is taken and orders are not saved. |
 | `privacy.html`, `terms.html` | Privacy policy (written with AdSense in mind) and terms |
 | `404.html` | Not-found page |
 | `assets/style.css` | All styles |
@@ -119,3 +120,15 @@ News (desktop), **in-content** slots on Home, Videos, About, Collection and News
 
 No AdSense code loads until `enabled` is `true` and a valid publisher ID is set. If you serve visitors in the EEA/UK,
 turn on Google's consent message (Privacy & messaging) in AdSense.
+
+## Demo shop
+
+`shop.html` is a **static preview** of a future card shop so you can try the flow on GitHub Pages
+(add to cart, checkout form, a sample confirmation with a fake `DR-YYYYMMDD-XXXXXX` number).
+The four listings are clearly marked placeholders with sample prices and original placeholder art.
+Nothing is sent or stored on a server; the cart lives in your browser, and checkout details are
+cleared after the confirmation page. The checkout, cart and confirmation pages are marked `noindex`.
+
+The self-hosted shop app that can actually capture orders is a separate project and is not deployed
+with this site.
+

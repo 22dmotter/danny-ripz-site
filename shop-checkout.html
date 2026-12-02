@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Demo shop | Danny Ripz</title>
+<meta name="description" content="Demo checkout for the Danny Ripz shop preview. The form is only used to show a sample confirmation — no payment is taken and orders are not saved.">
+<link rel="canonical" href="https://22dmotter.github.io/danny-ripz-site/shop-checkout.html">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0c13">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danny Ripz">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Checkout | Demo shop | Danny Ripz">
+<meta property="og:description" content="Demo checkout for the Danny Ripz shop preview. The form is only used to show a sample confirmation — no payment is taken and orders are not saved.">
+<meta property="og:url" content="https://22dmotter.github.io/danny-ripz-site/shop-checkout.html">
+<meta property="og:image" content="https://22dmotter.github.io/danny-ripz-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danny Ripz wordmark and logo on a dark background, labeled Pokémon TCG on YouTube, pack openings, rare pulls, collecting.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Checkout | Demo shop | Danny Ripz">
+<meta name="twitter:description" content="Demo checkout for the Danny Ripz shop preview. The form is only used to show a sample confirmation — no payment is taken and orders are not saved.">
+<meta name="twitter:image" content="https://22dmotter.github.io/danny-ripz-site/assets/og-image.png">
+<meta name="twitter:image:alt" content="Danny Ripz wordmark and logo on a dark background, labeled Pokémon TCG on YouTube, pack openings, rare pulls, collecting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/shop.css">
+<script src="assets/ads-config.js" defer></script>
+<script src="assets/videos.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/shop-demo.js" defer></script>
+</head>
+<body class="shop-pages" data-shop-page="checkout">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+ <nav class="wrap nav" aria-label="Main">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="38" height="38"><span class="wm">DANNY <b>RIPZ</b></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span></button>
+  <ul class="nav-links" id="nav-links"><li><a href="./">Home</a></li><li><a href="videos.html">Videos</a></li><li><a href="collection.html">Collection</a></li><li class="nav-dd"><div class="nav-dd-bar"><a class="nav-dd-link" href="guides.html">Guides</a><button class="nav-dd-toggle" type="button" aria-expanded="false" aria-controls="nav-guides-menu" aria-label="Grading guides"><span class="caret" aria-hidden="true"></span></button></div><div class="nav-dd-panel" id="nav-guides-menu"><div class="nav-dd-inner"><p class="nav-dd-cat">Grading</p><ul class="nav-dd-list"><li><a href="guide-which-grading-company.html">Which grading company should I use?</a></li><li><a href="guide-psa-grading.html">PSA grading guide</a></li><li><a href="guide-cgc-grading.html">CGC grading guide</a></li><li><a href="guide-tag-grading.html">TAG grading guide</a></li><li><a href="guide-beckett-grading.html">Beckett (BGS) grading guide</a></li></ul><a class="nav-dd-all" href="guides.html">All guides</a></div></div></li><li><a href="about.html">About</a></li><li><a href="blog.html">News</a></li><li><a href="merch.html">Merch</a></li><li><a href="shop.html" aria-current="page">Shop</a></li><li><a href="contact.html">Contact</a></li><li class="m-sub"><a href="https://www.youtube.com/@dannyripzreal?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></li></ul>
+  <a class="cart-btn" href="shop-cart.html" aria-current="page" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.4 2H21l-2.2 8.2a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-2-1.6L4.1 3H1V1h4.7l.5 3z"/></svg><span>Cart</span><b class="cart-count" data-cart-count hidden>0</b></a>
+  <a class="btn btn-red btn-sm btn-sub" href="https://www.youtube.com/@dannyripzreal?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Subscribe</a>
+ </nav>
+</header>
+<div class="test-banner" role="note"><div class="wrap"><b>Demo shop — no payment taken.</b> This is a preview of how a future shop could work. Orders are not saved, and nothing is charged.</div></div>
+<div class="wrap"><div class="ad ad-header" data-ad="header"></div></div>
+<main id="main">
+<section class="section"><div class="wrap">
+ <div class="section-head"><div><span class="kicker">Checkout</span><h1 class="shop-h2">Shipping details</h1></div><a href="shop-cart.html" class="btn btn-ghost btn-sm">← Back to cart</a></div>
+ <div class="co-grid">
+  <form class="form panel co-form" data-checkout novalidate>
+   <p class="form-error" data-form-error role="alert" hidden></p>
+   <label>Full name<input name="name" autocomplete="name" required maxlength="100"><span class="field-error" data-err="name"></span></label>
+   <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"><span class="field-error" data-err="email"></span></label>
+   <label>Address<input name="address1" autocomplete="address-line1" required maxlength="200"><span class="field-error" data-err="address1"></span></label>
+   <label><span>Apartment, suite, etc. <span class="opt">(optional)</span></span><input name="address2" autocomplete="address-line2" maxlength="200"><span class="field-error" data-err="address2"></span></label>
+   <div class="two">
+    <label>City<input name="city" autocomplete="address-level2" required maxlength="100"><span class="field-error" data-err="city"></span></label>
+    <label>State / region<input name="region" autocomplete="address-level1" maxlength="100"><span class="field-error" data-err="region"></span></label>
+   </div>
+   <div class="two">
+    <label>ZIP / postal code<input name="postal" autocomplete="postal-code" required maxlength="20"><span class="field-error" data-err="postal"></span></label>
+    <label>Country<input name="country" autocomplete="country-name" required maxlength="60" value="United States"><span class="field-error" data-err="country"></span></label>
+   </div>
+   <label><span>Notes <span class="opt">(optional)</span></span><textarea name="notes" rows="3" maxlength="1000"></textarea><span class="field-error" data-err="notes"></span></label>
+   <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+   <p class="paynote"><b>No payment is taken here, and this order will not be saved.</b> The form only unlocks a sample confirmation page so you can see the flow. Your details are not sent or stored.</p>
+   <button class="btn btn-red btn-block" type="submit" data-place>Place demo order</button>
+  </form>
+  <aside class="panel co-summary" data-summary aria-live="polite"><p class="muted">Loading cart…</p></aside>
+ </div>
+</div></section>
+</main>
+<footer class="site-footer">
+ <div class="wrap">
+  <div class="foot">
+   <div class="about-col">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="34" height="34" loading="lazy"><span class="wm">DANNY <b>RIPZ</b></span></a>
+    <p class="muted">Pokémon TCG pack openings, card hunting and collecting on YouTube. <span class="alt">Also spelled Danny Ripps.</span></p>
+    <a class="btn btn-red btn-sm" href="https://www.youtube.com/@dannyripzreal?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Subscribe on YouTube</a>
+   </div>
+   <div><p class="foot-heading">Site</p><ul>
+    <li><a href="videos.html">Videos &amp; Shorts</a></li><li><a href="collection.html">Collection</a></li>
+    <li><a href="guides.html">Grading Guides</a></li><li><a href="about.html">About</a></li><li><a href="blog.html">News</a></li><li><a href="merch.html">Merch</a></li><li><a href="shop.html">Shop</a></li></ul></div>
+   <div><p class="foot-heading">More</p><ul>
+    <li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li>
+    <li><a href="https://www.youtube.com/@dannyripzreal" target="_blank" rel="noopener">YouTube ↗</a></li></ul></div>
+  </div>
+  <div class="disclaimer">
+   <p><strong>Fan channel notice:</strong> Danny Ripz is an independent fan channel. This site is not affiliated with, endorsed, sponsored or approved by Nintendo, Creatures Inc., GAME FREAK inc., or The Pokémon Company. Pokémon and Pokémon character names are trademarks of their respective owners.</p>
+   <p>© <span data-year>2026</span> Danny Ripz (Danny Ripps). All rights reserved.</p>
+  </div>
+ </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+</body>
+</html>
