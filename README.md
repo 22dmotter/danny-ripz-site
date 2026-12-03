@@ -11,9 +11,10 @@ no framework and no build step, so it runs on GitHub Pages, Netlify, Cloudflare 
 | `index.html` | Home: hero, channel stats, latest Shorts, latest videos and live replays, subscribe banner |
 | `videos.html` | All recent Shorts, videos and live replays, with click-to-play embeds |
 | `collection.html` | Card moments from recent Shorts, plus 8 **placeholder** "Top pulls" slots for you to fill |
-| `guides.html` | Grading Guides hub with a card for each guide |
+| `guides.html` | Guides hub (Grading, Value & Selling, Care & Shipping, Card Basics) with a card for each guide and an ItemList in JSON-LD |
 | `guide-psa-grading.html`, `guide-cgc-grading.html`, `guide-tag-grading.html`, `guide-beckett-grading.html` | One step-by-step grading guide per company: prep, how to submit, service levels with prices and turnaround, what you get back, FAQ |
 | `guide-which-grading-company.html` | Side-by-side comparison of the four companies and how to choose |
+| `guide-pokemon-card-centering.html`, `guide-is-my-pokemon-card-worth-grading.html`, `guide-how-to-check-pokemon-card-value.html`, `guide-how-to-store-pokemon-cards.html`, `guide-how-to-ship-pokemon-cards.html`, `guide-pokemon-card-condition.html`, `guide-how-to-tell-if-a-pokemon-card-is-fake.html`, `guide-pokemon-card-rarity-symbols.html` | Search-targeted guides added Dec 3, 2026. Each has FAQ + Article + Breadcrumb JSON-LD, a table of contents, an original SVG figure and linked official sources. |
 | `about.html` | Channel bio (from the YouTube About text), facts, alt spelling "Danny Ripps" |
 | `contact.html` | YouTube link and how to reach the business email (via YouTube's About page) |
 | `blog.html` | Simple News page with one starter post |
@@ -82,7 +83,14 @@ Each guide has a "Prices and turnaround checked Dec 1, 2026" note that links to 
 Grading fees, tiers and wait times change often, so re-check those pages and update the price tables
 (and the date) every month or two. Official pages used: psacard.com/services/tcgcardgrading,
 cgccards.com/services, taggrading.com/pages/pricing and beckett.com/grading. SGC is not covered because its
-official pricing page could not be verified when the guides were written.
+official pricing page could not be verified when the guides were written (it still refused automated access on Dec 3, 2026).
+
+The newer guides quote facts from official pages too (TCGplayer conditioning and Market Price help pages,
+PriceCharting's methodology, Pokémon Support and pokemon.com, PSA's security and grading-standard pages, USPS
+Notice 123 and the eBay Standard Envelope help page). USPS letter prices (effective July 12, 2026), the eBay
+Standard Envelope limits, and Ground Advantage details in the shipping guide are the most likely to change, so re-check them
+along with the grading fees. When you add a guide: list it in the nav dropdown on every page, the hub, the hub's
+ItemList JSON-LD and `sitemap.xml`.
 
 ## Filling the collection showcase
 

@@ -15,7 +15,7 @@
 /* Danny Ripz — site styles. Original design; no official Pokémon/Nintendo marks. */
 :root{
   --bg:#0a0c13; --bg2:#10131d; --card:#151926; --card2:#1b2030; --line:#262c3f;
-  --text:#f2f4fa; --muted:#a3abc2; --dim:#6f7894;
+  --text:#f2f4fa; --muted:#a3abc2; --dim:#8791ad;
   --red:#e8283a; --red2:#ff4757; --yellow:#ffd23f; --orange:#ff8a00; --blue:#2f7bff; --cyan:#3fd0ff;
   --radius:16px; --max:1180px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -502,3 +502,66 @@ p{margin:0 0 1em}
 .accent-bgs{--c:#ffd23f}
 .accent-cmp{--c:#ff8a00}
 
+
+/* ---- Guides: multi-category dropdown, figures, callouts, CTA (added Dec 3, 2026) ---- */
+.nav-dd-groups{display:grid;gap:2px}
+.nav-dd-group .nav-dd-list{border-bottom:0;padding-bottom:0;margin-bottom:6px}
+.nav-dd-group+.nav-dd-group{padding-top:2px}
+.nav-dd-inner{max-height:calc(100vh - 110px);overflow-y:auto}
+@media (min-width:1061px){
+  .nav-dd-panel{min-width:640px}
+  .nav-dd-groups{grid-template-columns:1fr 1fr;column-gap:12px}
+  .nav-dd-group:first-child{grid-column:1;grid-row:1 / span 3}
+  .nav-dd-group:not(:first-child){grid-column:2}
+}
+.gfig{margin:0 0 26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px}
+.gfig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.gfig figcaption{margin-top:8px;color:var(--dim);font-size:.85rem;text-align:center}
+.gfig .f-card{fill:#1b2030;stroke:#3a4260;stroke-width:2}
+.gfig .f-card2{fill:#10131d;stroke:#262c3f;stroke-width:2}
+.gfig .f-art{fill:#262d44}
+.gfig .f-chip{fill:#e9ecf5}
+.gfig .f-line{stroke:#6f7894;stroke-width:2;fill:none}
+.gfig .f-dash{stroke:#ffd23f;stroke-width:2;stroke-dasharray:6 5;fill:none}
+.gfig .f-arrow{stroke:#ffd23f;stroke-width:3;fill:none;stroke-linecap:round}
+.gfig .f-sred{stroke:#ff4757;stroke-width:4;fill:none}
+.gfig .f-syellow{stroke:#ffd23f;stroke-width:4;fill:none}
+.gfig .f-red{fill:#e8283a}.gfig .f-yellow{fill:#ffd23f}.gfig .f-cyan{fill:#3fd0ff}.gfig .f-blue-fill{fill:#2f7bff}
+.gfig .f-white{fill:#f2f4fa}
+.gfig .f-edge{stroke:#f2f4fa;stroke-width:3;fill:none}
+.gfig .f-crease{stroke:#f2f4fa;stroke-width:2;fill:none;stroke-linecap:round}
+.gfig .f-sleeve{fill:rgba(63,208,255,.14);stroke:#3fd0ff;stroke-width:2}
+.gfig .f-cardboard{fill:#8a6a43;stroke:#6a5030;stroke-width:2}
+.gfig .f-bubble{fill:rgba(255,255,255,.08);stroke:#a3abc2;stroke-width:2}
+.gfig .f-sym-black{fill:#0a0c13}
+.gfig .f-sym-silver{fill:#9aa3ba;stroke:#6f7894;stroke-width:1}
+.gfig .f-sym-gold{fill:#f2b705;stroke:#b98a00;stroke-width:1}
+.gfig text{fill:#d3d8e6;font:600 14px var(--font)}
+.gfig .f-t-big{font-weight:800;font-size:15px;fill:#f2f4fa}
+.gfig .f-t-dim{font-weight:500;font-size:12px;fill:#a3abc2}
+.gfig .f-t-small{font-weight:600;font-size:13px;fill:#d3d8e6}
+.gfig .f-t-dark{font-weight:800;font-size:13px;fill:#0a0c13}
+.gfig .f-t-white{font-weight:800;font-size:13px;fill:#fff}
+.callout{background:rgba(255,210,63,.07);border:1px solid rgba(255,210,63,.3);border-radius:12px;padding:12px 16px;margin:0 0 1em;color:#e8ebf5}
+.gsec ul.related{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 1em}
+.gsec ul.related a{display:block;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);font-weight:700;text-decoration:none}
+.gsec ul.related a:hover{border-color:var(--yellow)}
+.gcta{display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:14px;padding:16px 18px;margin:0 0 34px}
+.gcta p{margin:0;color:#d3d8e6;max-width:520px}
+.gcta .row{display:flex;gap:10px;flex-wrap:wrap}
+.side-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.side-list a{color:var(--muted);font-weight:600;font-size:.92rem;text-decoration:none}
+.side-list a:hover{color:var(--yellow)}
+.accent-val{--c:#2f7bff}.accent-care{--c:#3fd0ff}.accent-basics{--c:#ff8a00}
+.cat-block+.cat-block{padding-top:0}
+.gcard .meta .read{color:var(--dim)}
+@media (max-width:560px){.gfig{padding:10px 6px}.gcta .row .btn{flex:1}}
+@media (max-width:900px){.nav-dd-inner{max-height:none;overflow:visible}}
+.topic-chips{margin-top:18px}
+.co-grid+.gcards{margin-top:18px}
+
+/* Accessibility: links inside running text are underlined so they don't rely on color alone */
+.prose p a,.prose li a,.prose td a,.faq details a{text-decoration:underline;text-underline-offset:2px}
+.gsec p a,.gsec li a,.gsec td a,.gsec details a{text-decoration:underline;text-underline-offset:2px}
+.gsec .btn,.gsec .gcta a,.gsec ul.related a{text-decoration:none}
+.facts-row dd.sub{display:block;color:var(--dim);font-weight:400;font-size:.72rem;margin-top:3px;line-height:1.3}
