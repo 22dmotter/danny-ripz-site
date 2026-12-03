@@ -60,20 +60,20 @@ recent of each) and rewrites `assets/videos.js`. Then upload or commit again. Ho
 automatically. Channel ID: `UCGFN8rgOpMAME-dVU-cleNw`.
 
 The subscriber, view and video counts on Home and About are typed in by hand (they were taken from
-YouTube on Dec 1, 2026). Search the HTML for `17K` / `39,652,418` / `322` to update them.
+YouTube on Dec 2, 2026). Search the HTML for `17.2K` / `40,221,545` / `325` to update them.
 
 
 The homepage “Road to 50K” bar is driven by one config object in `assets/subgoal.js`:
 
 ```js
-window.DR_SUBGOAL = { current: 17000, goal: 50000, asOf: "Dec 1, 2026" };
+window.DR_SUBGOAL = { current: 17200, goal: 50000, asOf: "Dec 2, 2026" };
 ```
 
 Change `current`, `goal`, and `asOf` there. The percentage, remaining count, and bar width are
-computed automatically. YouTube showed **17K** subscribers on Dec 1, 2026 — that is YouTube’s
+computed automatically. YouTube showed **17.2K** subscribers on Dec 2, 2026 — that is YouTube’s
 rounded public figure, not a precise live count, and the site does not fetch a live total.
 To keep the no-JavaScript fallback in sync, also update the visible numbers in the `#subgoal`
-block in `index.html` (17,000, 50,000, 34%, 33,000 to go, and the as-of date).
+block in `index.html` (17,200, 50,000, 34%, 32,800 to go, and the as-of date).
 
 
 ## Keeping the grading guides current
